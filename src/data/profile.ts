@@ -7,8 +7,8 @@ export const profile = {
     "Actualmente desarrollo productos propios mientras impulso JC-DEV SOLUTIONS como una marca enfocada en sistemas web, automatización y soluciones para negocios.",
   ],
   metrics: [
-    { value: "4", label: "Productos desplegados" },
-    { value: "2", label: "Productos en desarrollo" },
+    { value: "5", label: "Productos desplegados" },
+    { value: "1", label: "Producto en desarrollo" },
     { value: "Full stack", label: "Enfoque técnico" },
     { value: "Oruro", label: "Base de operaciones" },
   ],
@@ -19,7 +19,7 @@ export const experience = [
     label: "Producción",
     title: "MVP funcionales",
     description:
-      "Desarrollo y operación de BAP SHOP y Contacto Hogar como productos web en uso real, además de InventarIA como SaaS con IA desplegado.",
+      "Desarrollo y operación de BAP SHOP, Contacto Hogar y el SaaS MiPuesto como productos web en uso real, además de InventarIA como SaaS con IA desplegado.",
   },
   {
     label: "Aplicación local",

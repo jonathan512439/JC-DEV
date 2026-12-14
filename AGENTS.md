@@ -378,24 +378,14 @@ docs: add deployment guide
 
 ## 14. Despliegue
 
-Despliegue principal recomendado:
+El sitio se publica en Vercel (proyecto `jc-dev-solutions-web`, equipo `jc-dev2`).
 
-```txt
-Cloudflare Pages
-```
+- Cada push a `main` ejecuta `.github/workflows/deploy-vercel.yml`, que valida tipos, hace el build y despliega a producción.
+- Los pull requests a `main` generan una vista previa.
+- El workflow necesita el secreto de repositorio `VERCEL_TOKEN`.
+- Despliegue manual de respaldo: `vercel deploy --prod --scope jc-dev2`.
 
-Configuración esperada:
-
-```txt
-Build command: npm run build
-Output directory: dist
-```
-
-Alternativa:
-
-```txt
-GitHub Pages
-```
+Configuración de build: `npm run build`, salida en `dist`.
 
 ---
 

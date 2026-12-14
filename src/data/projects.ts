@@ -155,17 +155,19 @@ export const projects: Project[] = [
     slug: "mipuesto",
     title: "MiPuesto",
     description:
-      "SaaS donde negocios locales de Bolivia crean un catálogo digital y cierran pedidos por WhatsApp, sin programar ni pagar comisión por venta.",
-    status: "En desarrollo",
-    type: "Producto propio",
+      "SaaS donde negocios locales de Bolivia crean su catálogo digital y cierran pedidos por WhatsApp, sin programar ni pagar comisión por venta. MVP en producción con planes desde Bs 100 al mes y 15 días de prueba gratis.",
+    status: "En producción",
+    type: "SaaS propio",
     role: "Producto, UX y desarrollo full stack",
     stack: ["Next.js", "TypeScript", "Supabase", "Cloudflare Workers"],
     highlights: [
       "Catálogos autogestionables",
       "Productos o servicios",
       "Pedidos por WhatsApp sin comisión",
+      "Suscripción con prueba gratuita",
     ],
     links: [
+      { label: "Visitar sitio", href: "https://mi-puesto.com", kind: "site" },
       {
         label: "Código",
         href: "https://github.com/jonathan512439/SaaS_MiPuesto",
