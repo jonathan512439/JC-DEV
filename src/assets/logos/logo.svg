@@ -1,16 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="none">
-  <!-- J -->
-  <path d="M8 8h12v30c0 8-4 14-12 14S0 46 0 38h8c0 4 2 6 6 6s6-2 6-6V8z" fill="#111827"/>
-  <!-- C with code brackets -->
-  <path d="M44 8c14 0 22 10 22 22s-8 22-22 22c-8 0-14-4-18-10l6-5c3 4 7 7 12 7 9 0 14-6 14-14s-5-14-14-14c-5 0-9 3-12 7l-6-5c4-6 10-10 18-10z" fill="#10B981"/>
-  <!-- </> inside C -->
-  <text x="36" y="36" font-family="monospace" font-size="14" font-weight="bold" fill="#111827">&lt;/&gt;</text>
-  <!-- Cursor arrow -->
-  <path d="M62 42l4-2 2 4-4 2z" fill="#10B981"/>
-  <!-- Separator -->
-  <rect x="76" y="12" width="1.5" height="36" fill="#6B7280"/>
-  <!-- JC-DEV -->
-  <text x="86" y="30" font-family="Space Grotesk, system-ui, sans-serif" font-size="20" font-weight="700" fill="#F9FAFB">JC-DEV</text>
-  <!-- Solutions -->
-  <text x="86" y="48" font-family="Space Grotesk, system-ui, sans-serif" font-size="13" font-weight="400" letter-spacing="3" fill="#10B981">Solutions</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" role="img" aria-labelledby="title desc">
+  <title id="title">JC-DEV</title>
+  <desc id="desc">Logotipo JC-DEV</desc>
+  <rect width="48" height="48" rx="12" fill="#10B981"/>
+  <path d="M14 16h15v5H20v11h9v5H14V16Zm22 0h6v21h-6V16Z" fill="#111827"/>
+  <text x="60" y="32" fill="#F9FAFB" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">JC-DEV</text>
 </svg>

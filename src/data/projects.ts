@@ -1,52 +1,191 @@
+export type ProjectLink = {
+  label: string;
+  href: string;
+  kind: "site" | "repo" | "demo";
+};
+
 export type Project = {
+  slug: string;
   title: string;
   description: string;
-  status: "En producción" | "En desarrollo" | "Demo" | "Pausado";
-  type: "Proyecto propio" | "Demo" | "Producto interno";
+  status: string;
+  type: string;
   stack: string[];
-  links?: { label: string; href: string }[];
+  links?: ProjectLink[];
+  featured?: boolean;
+  role: string;
+  highlights: string[];
 };
 
 export const projects: Project[] = [
   {
-    title: "JC-DEV Solutions Web",
+    slug: "bap-shop",
+    title: "BAP SHOP",
     description:
-      "Sitio web profesional de la marca. Portafolio comercial y perfil profesional con diseño oscuro, elegante y orientado a conversión.",
+      "E-commerce de sneakers en Oruro con catálogo, pedidos, administración y operación desplegada en producción.",
     status: "En producción",
     type: "Proyecto propio",
-    stack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Cloudflare Pages"],
-    links: [{ label: "Ver sitio", href: "/" }],
+    featured: true,
+    role: "Producto, arquitectura y desarrollo full stack",
+    stack: ["Vue", "TypeScript", "Cloudflare Pages", "Workers", "D1", "R2"],
+    highlights: [
+      "Storefront y panel administrativo",
+      "Pedidos conectados con WhatsApp",
+      "Catálogo y medios optimizados",
+      "Seguridad, pruebas y operaciones",
+    ],
+    links: [
+      { label: "Visitar sitio", href: "https://bab-shop.com", kind: "site" },
+      {
+        label: "Código",
+        href: "https://github.com/jonathan512439/BAP_SHOP_WEB",
+        kind: "repo",
+      },
+    ],
   },
   {
-    title: "YapaBOT",
+    slug: "pacha",
+    title: "PACHA",
     description:
-      "Bot conversacional para negocios locales. Responde preguntas frecuentes, gestiona pedidos básicos y conecta con WhatsApp.",
-    status: "En desarrollo",
-    type: "Producto interno",
-    stack: ["Node.js", "WhatsApp API", "n8n", "PostgreSQL"],
+      "Plataforma que lleva los avisos oficiales del Senamhi a comunidades del Altiplano de Oruro por WhatsApp y Telegram, recibe reportes de falta de agua o forraje y registra cada entrega del municipio en un mapa público.",
+    status: "Desplegado",
+    type: "Hackathon · noviembre 2026",
+    featured: true,
+    role: "Producto, arquitectura y desarrollo full stack",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Gemini API",
+      "Leaflet",
+      "Telegram Bot API",
+      "Vercel",
+    ],
+    highlights: [
+      "Avisos de helada, sequía y nevada con pasos concretos",
+      "Reportes por audio desde la comunidad",
+      "Mapa público de reportes para el municipio",
+      "Registro y confirmación de entregas",
+    ],
+    links: [
+      {
+        label: "Visitar sitio",
+        href: "https://pacha-lilac.vercel.app",
+        kind: "site",
+      },
+      {
+        label: "Probar el bot",
+        href: "https://pacha-lilac.vercel.app/probar",
+        kind: "demo",
+      },
+      {
+        label: "Código",
+        href: "https://github.com/jonathan512439/PACHA",
+        kind: "repo",
+      },
+    ],
   },
   {
-    title: "Automatización de leads",
+    slug: "contacto-hogar",
+    title: "Contacto Hogar",
     description:
-      "Flujo automatizado que captura leads desde formularios web, los clasifica y notifica al equipo comercial en tiempo real.",
+      "Tienda digital con catálogo, reservas, administración y gestión segura de medios sobre infraestructura Cloudflare.",
     status: "En producción",
-    type: "Proyecto propio",
-    stack: ["n8n", "Google Sheets", "Webhooks", "Email API"],
+    type: "MVP funcional",
+    role: "Arquitectura, experiencia de usuario y desarrollo full stack",
+    stack: [
+      "SvelteKit",
+      "TypeScript",
+      "Cloudflare Workers",
+      "D1",
+      "R2",
+      "Vitest",
+      "Playwright",
+    ],
+    highlights: [
+      "Catálogo y detalle de productos",
+      "Reservas y lista de interés",
+      "Administración protegida",
+      "Pruebas y operación cloud",
+    ],
+    links: [
+      {
+        label: "Visitar sitio",
+        href: "https://contactohogar.com",
+        kind: "site",
+      },
+    ],
   },
   {
-    title: "Sistema web para negocios locales",
+    slug: "inventaria",
+    title: "InventarIA",
     description:
-      "Plataforma interna para gestionar inventario, pedidos y clientes de negocios pequeños con panel de administración simple.",
+      "SaaS de inventario donde el usuario define sus columnas, toma una foto del producto y Gemini completa los campos; el resultado queda como borrador editable y se exporta a Excel.",
+    status: "MVP desplegado",
+    type: "Producto propio",
+    role: "Producto, integración de IA y desarrollo full stack",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Supabase",
+      "Gemini API",
+      "Cloudflare Pages",
+    ],
+    highlights: [
+      "Plantillas de campos por categoría",
+      "Captura con cámara y relleno con IA",
+      "Borradores editables antes de confirmar",
+      "Exportación a Excel",
+    ],
+    links: [
+      {
+        label: "Visitar sitio",
+        href: "https://inventaria.pages.dev",
+        kind: "site",
+      },
+      {
+        label: "Código",
+        href: "https://github.com/jonathan512439/inventaria",
+        kind: "repo",
+      },
+    ],
+  },
+  {
+    slug: "mipuesto",
+    title: "MiPuesto",
+    description:
+      "SaaS donde negocios locales de Bolivia crean un catálogo digital y cierran pedidos por WhatsApp, sin programar ni pagar comisión por venta.",
     status: "En desarrollo",
-    type: "Producto interno",
-    stack: ["React", "Node.js", "PostgreSQL", "Tailwind CSS"],
+    type: "Producto propio",
+    role: "Producto, UX y desarrollo full stack",
+    stack: ["Next.js", "TypeScript", "Supabase", "Cloudflare Workers"],
+    highlights: [
+      "Catálogos autogestionables",
+      "Productos o servicios",
+      "Pedidos por WhatsApp sin comisión",
+    ],
+    links: [
+      {
+        label: "Código",
+        href: "https://github.com/jonathan512439/SaaS_MiPuesto",
+        kind: "repo",
+      },
+    ],
   },
   {
-    title: "Portafolio académico",
+    slug: "yapabot",
+    title: "YapaBot",
     description:
-      "Proyecto base para explorar patrones de arquitectura frontend, testing y despliegue continuo como ejercicio técnico.",
-    status: "Pausado",
-    type: "Demo",
-    stack: ["Vue", "TypeScript", "Vitest", "GitHub Pages"],
+      "Asistente comercial conversacional para automatizar consultas, seguimiento y atención de negocios mediante WhatsApp.",
+    status: "En desarrollo",
+    type: "Producto propio",
+    role: "Diseño de producto y desarrollo full stack",
+    stack: ["Next.js", "TypeScript", "Supabase", "WhatsApp Cloud API"],
+    highlights: [
+      "Arquitectura multi-tenant",
+      "Inventario y pedidos",
+      "Webhooks y conversaciones",
+    ],
   },
 ];

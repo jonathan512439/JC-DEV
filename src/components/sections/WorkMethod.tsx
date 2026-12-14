@@ -1,35 +1,57 @@
-import { workPrinciples } from "../../data/workMethod";
-
+import { Brain, Code2, Palette, Puzzle, Workflow } from "lucide-react";
+const strengths = [
+  {
+    title: "Arquitectura de sistemas",
+    description: "Pienso flujos, límites y datos antes de sumar complejidad.",
+    icon: Workflow,
+  },
+  {
+    title: "Diseño de interfaces",
+    description: "Convierto funciones en experiencias claras y usables.",
+    icon: Palette,
+  },
+  {
+    title: "Resolución de problemas",
+    description: "Investigo la causa y construyo soluciones pragmáticas.",
+    icon: Puzzle,
+  },
+  {
+    title: "Automatización",
+    description: "Conecto herramientas para ahorrar tiempo y reducir errores.",
+    icon: Code2,
+  },
+  {
+    title: "Trabajo colaborativo",
+    description:
+      "Puedo avanzar de forma autónoma y comunicar decisiones al equipo.",
+    icon: Brain,
+  },
+];
 export function WorkMethod() {
   return (
-    <section className="border-t border-graphite-light/50 px-6 py-20">
+    <section
+      id="fortalezas"
+      className="border-b border-graphite-light/50 px-6 py-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-2xl">
-          <h2 className="font-heading text-2xl font-bold md:text-3xl">
-            Forma de trabajo
-          </h2>
-          <p className="mt-3 text-medium-gray">
-            Principios que guían cada proyecto que construyo.
-          </p>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {workPrinciples.map((principle, i) => (
-            <div
-              key={principle.title}
-              className="relative rounded-xl border border-graphite-light/40 bg-graphite-light/10 p-5"
+        <p className="font-mono text-sm text-emerald">04 / STRENGTHS</p>
+        <h2 className="mt-3 font-heading text-3xl font-bold">
+          Lo que aporto a cada proyecto
+        </h2>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {strengths.map(({ title, description, icon: Icon }) => (
+            <article
+              key={title}
+              className="rounded-xl border border-graphite-light bg-graphite-light/15 p-5"
             >
-              <span className="absolute right-4 top-4 font-mono text-[10px] text-medium-gray/40">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <principle.icon size={20} className="mb-3 text-emerald/80" />
-              <h3 className="mb-2 font-heading text-sm font-medium text-smoke-white">
-                {principle.title}
+              <Icon className="text-emerald" size={24} />
+              <h3 className="mt-5 font-heading text-sm font-medium leading-snug">
+                {title}
               </h3>
-              <p className="text-xs leading-relaxed text-medium-gray">
-                {principle.description}
+              <p className="mt-2 text-xs leading-relaxed text-medium-gray">
+                {description}
               </p>
-            </div>
+            </article>
           ))}
         </div>
       </div>

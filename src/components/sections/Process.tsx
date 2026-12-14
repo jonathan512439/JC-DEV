@@ -1,38 +1,61 @@
-import { processSteps } from "../../data/process";
+import { experience, journey } from "../../data/profile";
 
 export function Process() {
   return (
-    <section className="border-t border-graphite-light/50 px-6 py-20">
+    <section
+      id="logros"
+      className="border-b border-graphite-light/50 px-6 py-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-2xl">
-          <h2 className="font-heading text-2xl font-bold md:text-3xl">
-            Cómo trabajo
-          </h2>
-          <p className="mt-3 text-medium-gray">
-            Un proceso claro, ordenado y sin sorpresas.
-          </p>
-        </div>
-
-        <div className="relative grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {processSteps.map((step, i) => (
-            <div
-              key={step.step}
-              className="relative rounded-xl border border-graphite-light/40 bg-graphite-light/10 p-5"
+        <p className="font-mono text-sm text-emerald">06 / EXPERIENCE</p>
+        <h2 className="mt-3 font-heading text-3xl font-bold">
+          Experiencia aplicada
+        </h2>
+        <p className="mt-3 max-w-2xl text-medium-gray">
+          Proyectos donde la formación se convirtió en software, investigación y
+          productos funcionales.
+        </p>
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {experience.map((item) => (
+            <article
+              key={item.title}
+              className="rounded-xl border border-graphite-light bg-graphite-light/15 p-6"
             >
-              <span className="mb-2 block font-mono text-xs text-emerald">
-                {step.step}
-              </span>
-              <h3 className="mb-1 font-heading text-sm font-medium text-smoke-white">
-                {step.title}
-              </h3>
-              <p className="text-xs leading-relaxed text-medium-gray">
-                {step.description}
+              <p className="font-mono text-xs uppercase tracking-wider text-emerald">
+                {item.label}
               </p>
-              {i < processSteps.length - 1 && (
-                <div className="absolute -right-2 top-1/2 hidden h-px w-4 bg-emerald/30 xl:block" />
-              )}
-            </div>
+              <h3 className="mt-3 font-heading text-lg font-semibold">
+                {item.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-medium-gray">
+                {item.description}
+              </p>
+            </article>
           ))}
+        </div>
+        <div className="mt-16">
+          <p className="font-mono text-sm text-emerald">07 / JOURNEY</p>
+          <h2 className="mt-3 font-heading text-2xl font-bold">
+            Una trayectoria en construcción
+          </h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-5">
+            {journey.map((item) => (
+              <article
+                key={item.step}
+                className="border-l border-emerald/50 pl-4"
+              >
+                <span className="font-mono text-xs text-emerald">
+                  {item.step}
+                </span>
+                <h3 className="mt-2 font-heading text-sm font-semibold">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-medium-gray">
+                  {item.description}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

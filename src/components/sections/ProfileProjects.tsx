@@ -1,82 +1,80 @@
-import { ExternalLink } from "lucide-react";
 import { projects } from "../../data/projects";
-
-const statusColor: Record<string, string> = {
-  "En producción": "border-emerald/40 text-emerald",
-  "En desarrollo": "border-yellow-400/40 text-yellow-400",
-  Demo: "border-medium-gray/40 text-medium-gray",
-  Pausado: "border-medium-gray/30 text-medium-gray/60",
-};
+import { ProjectLinks } from "../ui/ProjectLinks";
 
 export function ProfileProjects() {
   return (
-    <section className="border-t border-graphite-light/50 px-6 py-20">
+    <section
+      id="proyectos"
+      className="border-b border-graphite-light/50 px-6 py-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-2xl">
-          <h2 className="font-heading text-2xl font-bold md:text-3xl">
-            Proyectos destacados
-          </h2>
-          <p className="mt-3 text-medium-gray">
-            Proyectos propios, productos internos y demos técnicas.
-          </p>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="font-mono text-sm text-emerald">03 / SELECTED WORK</p>
+        <h2 className="mt-3 font-heading text-3xl font-bold">
+          Proyectos y productos
+        </h2>
+        <p className="mt-3 max-w-2xl text-medium-gray">
+          Productos propios y MVP funcionales, con enlace al sitio y al código
+          cuando es público.
+        </p>
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
           {projects.map((project) => (
-            <div
-              key={project.title}
-              className="flex flex-col rounded-xl border border-graphite-light/40 bg-graphite-light/10 p-5"
+            <article
+              key={project.slug}
+              className={`group rounded-2xl border bg-graphite-light/15 p-6 transition-colors hover:border-emerald/50 ${project.featured ? "border-emerald/40 lg:col-span-2" : "border-graphite-light"}`}
             >
-              {/* Header */}
-              <div className="mb-3 flex items-start justify-between gap-3">
-                <h3 className="font-heading text-sm font-medium text-smoke-white">
-                  {project.title}
-                </h3>
-                <span
-                  className={`flex-shrink-0 rounded-full border px-2 py-0.5 font-mono text-[10px] ${statusColor[project.status]}`}
-                >
-                  {project.status}
-                </span>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span
+                    className={`font-mono text-xs ${project.status !== "En desarrollo" ? "text-emerald" : "text-medium-gray"}`}
+                  >
+                    {project.status}
+                  </span>
+                  <h3 className="mt-2 font-heading text-xl font-semibold">
+                    {project.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-medium-gray">
+                    {project.type}
+                  </p>
+                </div>
               </div>
-
-              {/* Description */}
-              <p className="mb-4 flex-1 text-xs leading-relaxed text-medium-gray">
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-medium-gray">
                 {project.description}
               </p>
-
-              {/* Stack */}
-              <div className="mb-3 flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded bg-graphite/60 px-2 py-0.5 font-mono text-[10px] text-smoke-white/60"
+              <p className="mt-3 text-xs text-smoke-white/70">
+                Rol: {project.role}
+              </p>
+              <ul className="mt-4 grid gap-1 text-xs text-medium-gray sm:grid-cols-2">
+                {project.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="before:mr-2 before:text-emerald before:content-['→']"
                   >
-                    {tech}
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {project.stack.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-md border border-graphite-light px-2 py-1 font-mono text-[11px] text-medium-gray"
+                  >
+                    {item}
                   </span>
                 ))}
               </div>
-
-              {/* Footer */}
-              <div className="flex items-center justify-between border-t border-graphite-light/30 pt-3">
-                <span className="font-mono text-[10px] text-medium-gray/50">
-                  {project.type}
-                </span>
-                {project.links && project.links.length > 0 && (
-                  <div className="flex gap-2">
-                    {project.links.map((link) => (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        className="inline-flex items-center gap-1 text-[11px] text-emerald/80 transition-colors hover:text-emerald"
-                      >
-                        {link.label}
-                        <ExternalLink size={10} />
-                      </a>
-                    ))}
-                  </div>
-                )}
+              <div className="mt-5">
+                <ProjectLinks title={project.title} links={project.links} />
               </div>
-            </div>
+              {project.featured && (
+                <a
+                  href={`/proyectos/${project.slug}`}
+                  className="mt-5 inline-block text-sm font-medium text-emerald hover:text-soft-green"
+                >
+                  Ver caso de estudio →
+                </a>
+              )}
+            </article>
           ))}
         </div>
       </div>

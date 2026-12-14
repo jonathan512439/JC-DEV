@@ -1,31 +1,37 @@
-export type StackCategory = {
-  category: string;
-  items: string[];
-};
-
+export type StackCategory = { category: string; items: string[] };
 export const stack: StackCategory[] = [
   {
     category: "Frontend",
-    items: ["React", "Vue", "TypeScript", "Tailwind CSS"],
+    items: [
+      "React",
+      "Next.js",
+      "Vue",
+      "SvelteKit",
+      "TypeScript",
+      "Tailwind CSS",
+    ],
   },
   {
     category: "Backend",
-    items: ["Node.js", "Laravel", "APIs REST"],
+    items: ["Node.js", "Laravel", "PHP", "Python", "APIs REST"],
   },
+  { category: "Datos", items: ["PostgreSQL", "MySQL", "SQLite", "Supabase"] },
   {
-    category: "Bases de datos",
-    items: ["MySQL", "PostgreSQL", "SQLite"],
+    category: "Cloud",
+    items: ["Cloudflare Workers", "Cloudflare Pages", "D1", "R2", "Vercel"],
   },
   {
     category: "Automatización",
-    items: ["n8n", "APIs", "WhatsApp Business", "Google Sheets"],
-  },
-  {
-    category: "Deploy",
-    items: ["Cloudflare Pages", "GitHub Pages", "Vercel", "Netlify"],
+    items: [
+      "Gemini API",
+      "WhatsApp Cloud API",
+      "Telegram Bot API",
+      "Webhooks",
+      "n8n",
+    ],
   },
   {
     category: "Herramientas",
-    items: ["Git", "GitHub", "VSCode", "Figma", "Linux", "Windows"],
+    items: ["Git", "GitHub", "Vitest", "Playwright", "Figma", "Linux"],
   },
 ];

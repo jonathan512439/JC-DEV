@@ -4,36 +4,29 @@ export function Services() {
   return (
     <section
       id="servicios"
-      className="border-t border-graphite-light/50 px-6 py-20"
+      className="border-b border-graphite-light/50 px-6 py-20"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-2xl">
-          <h2 className="font-heading text-2xl font-bold md:text-3xl">
-            Nuestras soluciones
-          </h2>
-          <p className="mt-3 text-medium-gray">
-            Servicios diseñados para negocios que necesitan tecnología clara,
-            útil y lista para crecer.
-          </p>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <div
-              key={service.title}
-              className="group rounded-xl border border-graphite-light/50 bg-graphite-light/20 p-6 transition-all hover:border-emerald/40 hover:bg-graphite-light/40"
+        <p className="font-mono text-sm text-emerald">07 / JC-DEV SERVICES</p>
+        <h2 className="mt-3 font-heading text-3xl font-bold">
+          Lo que puedo construir contigo
+        </h2>
+        <p className="mt-3 max-w-2xl text-medium-gray">
+          Desde un MVP hasta una operación digital completa, con alcance claro y
+          decisiones técnicas proporcionales al problema.
+        </p>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map(({ title, description, icon: Icon }) => (
+            <article
+              key={title}
+              className="rounded-xl border border-graphite-light bg-graphite-light/15 p-5"
             >
-              <service.icon
-                className="mb-4 text-emerald transition-transform group-hover:scale-110"
-                size={28}
-              />
-              <h3 className="mb-2 font-heading text-base font-medium text-smoke-white">
-                {service.title}
-              </h3>
-              <p className="text-sm leading-relaxed text-medium-gray">
-                {service.description}
+              <Icon className="text-emerald" size={25} />
+              <h3 className="mt-5 font-heading font-semibold">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-medium-gray">
+                {description}
               </p>
-            </div>
+            </article>
           ))}
         </div>
       </div>

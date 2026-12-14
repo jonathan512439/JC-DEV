@@ -1,12 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import {
-  Globe,
-  Cloud,
-  Cog,
-  LayoutDashboard,
-  Rocket,
-  RefreshCcw,
-} from "lucide-react";
+import { Code2, Cog, LayoutDashboard, Rocket } from "lucide-react";
 
 export type Service = {
   title: string;
@@ -16,39 +9,27 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    title: "Soluciones web",
+    title: "Productos web",
     description:
-      "Sitios y aplicaciones web rápidas, modernas y diseñadas para convertir visitantes en clientes.",
-    icon: Globe,
-  },
-  {
-    title: "SaaS",
-    description:
-      "Plataformas escalables en la nube que resuelven problemas específicos de tu industria.",
-    icon: Cloud,
-  },
-  {
-    title: "Automatización",
-    description:
-      "Flujos inteligentes que eliminan tareas repetitivas y ahorran horas de trabajo cada semana.",
-    icon: Cog,
+      "Aplicaciones y plataformas completas, desde la idea y la interfaz hasta APIs, datos y despliegue.",
+    icon: Code2,
   },
   {
     title: "Sistemas internos",
     description:
-      "Paneles y herramientas internas para ordenar operaciones, inventarios o equipos.",
+      "Herramientas para ordenar inventario, documentos, reservas, pedidos y operaciones de equipos.",
     icon: LayoutDashboard,
   },
   {
-    title: "Landing pages",
+    title: "Automatización",
     description:
-      "Páginas de aterrizaje optimizadas para campañas, lanzamientos y captación de clientes.",
-    icon: Rocket,
+      "Integraciones, webhooks y flujos que reducen tareas repetitivas y conectan herramientas existentes.",
+    icon: Cog,
   },
   {
-    title: "Digitalización de procesos",
+    title: "MVP y evolución",
     description:
-      "Transformamos procesos manuales en flujos digitales claros, medibles y escalables.",
-    icon: RefreshCcw,
+      "Primera versión funcional con una base técnica preparada para validar, medir y seguir creciendo.",
+    icon: Rocket,
   },
 ];

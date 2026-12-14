@@ -1,38 +1,35 @@
 import { stack } from "../../data/stack";
-
 export function ProfileStack() {
   return (
-    <section className="border-t border-graphite-light/50 px-6 py-20">
+    <section
+      id="stack"
+      className="border-b border-graphite-light/50 px-6 py-20"
+    >
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 max-w-2xl">
-          <h2 className="font-heading text-2xl font-bold md:text-3xl">
-            Stack tecnológico
-          </h2>
-          <p className="mt-3 text-medium-gray">
-            Tecnologías con las que trabajo para construir soluciones reales.
-          </p>
-        </div>
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <p className="font-mono text-sm text-emerald">02 / TOOLKIT</p>
+        <h2 className="mt-3 font-heading text-3xl font-bold">
+          Stack con el que construyo
+        </h2>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {stack.map((group) => (
-            <div
+            <article
               key={group.category}
-              className="rounded-xl border border-graphite-light/40 bg-graphite-light/10 p-5"
+              className="rounded-xl border border-graphite-light bg-graphite-light/15 p-5"
             >
-              <h3 className="mb-4 font-heading text-sm font-medium text-smoke-white/90">
+              <h3 className="font-heading font-semibold text-smoke-white">
                 {group.category}
               </h3>
-              <div className="flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap gap-2">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-graphite-light/50 bg-graphite/60 px-3 py-1.5 font-mono text-xs text-smoke-white/70"
+                    className="rounded-md bg-graphite px-2.5 py-1 font-mono text-xs text-medium-gray"
                   >
                     {item}
                   </span>
                 ))}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

@@ -1,11 +1,15 @@
 export const brand = {
-  name: "JC-DEV Solutions",
-  slogan: "Soluciones web para negocios que quieren avanzar.",
+  name: "Jhonatan Charca",
+  slogan: "JC-DEV · Desarrollador Full Stack",
   shortBio:
-    "Desarrollo soluciones web, SaaS y automatizaciones para ayudar a negocios cotidianos a vender mejor, ordenar procesos y ahorrar tiempo.",
-  founder: "Juan Carlos Dev",
-  role: "CEO & Fundador",
-  email: "hola@jcdevsolutions.com",
-  website: "jcdevsolutions.com",
-  location: "Bogotá, Colombia",
+    "Estudiante de Ingeniería Informática y desarrollador full stack enfocado en construir productos digitales útiles, sólidos y escalables.",
+  founder: "Jhonatan Charca",
+  role: "Desarrollador Full Stack",
+  email: "jhonatan.charca@sistemas.edu.bo",
+  website: "JC-DEV SOLUTIONS",
+  location: "Oruro, Bolivia",
+  whatsapp: "+591 67156258",
+  linkedin: "https://www.linkedin.com/in/jhonatan-charca-238729366",
+  github: "https://github.com/jonathan512439",
+  cvPath: "/cv-jhonatan-charca.pdf",
 } as const;

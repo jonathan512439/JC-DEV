@@ -7,11 +7,10 @@ import { usePageMeta } from "../hooks/usePageMeta";
 
 export function ProfessionalProfilePage() {
   usePageMeta({
-    title: "Perfil profesional",
+    title: "Jhonatan Charca · JC-DEV",
     description:
-      "Desarrollador web enfocado en crear soluciones digitales útiles para negocios reales. React, TypeScript, Node.js, automatización y más.",
+      "Portafolio profesional de Jhonatan Charca, desarrollador full stack desde Oruro, Bolivia.",
   });
-
   return (
     <>
       <ProfileHero />
